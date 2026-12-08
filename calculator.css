@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --background: #161616;
+  --display: #0e0e0e;
+  --key: #222222;
+  --yellow: #ffdd43;
+  --red: #ff9089;
+  --text: #f6f2e8;
+  --border: #858585;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.calculator {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(0.875rem, 2.4vh, 1.5rem);
+  width: min(100%, 49rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 3vmin, 2rem);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.375rem, 4vw, 2rem);
+}
+
+button {
+  min-height: 3rem;
+  padding: 0.125em;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--key);
+  color: var(--yellow);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+button:active {
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+
+.clear {
+  min-width: 6rem;
+  padding-inline: 0.75rem;
+  color: var(--text);
+  font-size: 1.25rem;
+}
+
+.display {
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  min-height: clamp(8rem, 21vh, 13rem);
+  gap: 0.25rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 2px solid var(--yellow);
+  border-radius: 0.875rem;
+  background: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.expression {
+  min-height: 1.25em;
+  font-size: clamp(1rem, 3.5vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  --answer-size: clamp(2rem, 13vw, 6rem);
+  min-height: calc(var(--answer-size) * 1.05);
+  color: var(--yellow);
+  font-size: var(--answer-size);
+  font-size: min(var(--answer-size), calc(145cqi / var(--value-length, 1)));
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(3.5rem, 1fr));
+  gap: clamp(0.75rem, 2.4vmin, 1.25rem);
+}
+
+.keypad button {
+  font-size: clamp(2rem, min(10vw, 8vh), 5rem);
+}
+
+.operator {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.equals {
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--background);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
